@@ -118,8 +118,7 @@ export const fr: Dictionary = {
     title: "Formation",
     degrees: [
       { date: "En cours", title: "Bachelor Informatique, 3ᵉ année", place: "MCCI Business School" },
-      { date: "Décembre 2026", title: "Licence Informatique, parcours Intégration et Développement", place: "ESTI" },
-      { date: "2023 à 2025", title: "1ʳᵉ et 2ᵉ années d’informatique", place: "IT University" },
+      { date: "Décembre 2026", title: "Titulaire Diplome Licence Informatique, parcours Intégration et Développement", place: "ESTI - Mention Trés Bien" },
       { date: "2023", title: "Baccalauréat série D", place: "Mention Assez bien" },
     ],
     languages: {

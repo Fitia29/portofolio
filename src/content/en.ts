@@ -117,8 +117,7 @@ export const en: Dictionary = {
     title: "Education",
     degrees: [
       { date: "In progress", title: "Bachelor in Computer Science, 3rd year", place: "MCCI Business School" },
-      { date: "December 2026", title: "Bachelor’s degree in Computer Science, Integration and Development track", place: "ESTI" },
-      { date: "2023 to 2025", title: "1st and 2nd years of Computer Science", place: "IT University" },
+      { date: "December 2026", title: "Bachelor’s degree in Computer Science, Integration and Development track", place: "ESTI - Mention Tres Bien" },
       { date: "2023", title: "Baccalauréat, series D (high school diploma)", place: "Mention Assez bien" },
     ],
     languages: {

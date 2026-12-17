@@ -118,8 +118,7 @@ export const mg: Dictionary = {
     title: "Fianarana",
     degrees: [
       { date: "Mbola mitohy", title: "Bachelor Informatika, taona faha-3", place: "MCCI Business School" },
-      { date: "Desambra 2026", title: "Licence Informatika, Intégration et Développement", place: "ESTI" },
-      { date: "2023 ka hatramin’ny 2025", title: "Taona voalohany sy faharoa, Informatika", place: "IT University" },
+      { date: "Desambra 2026", title: "Manana Diplome Licence Informatika, Intégration et Développement", place: "ESTI - Mention Tres Bien" },
       { date: "2023", title: "Baccalauréat série D", place: "Mention Assez bien" },
     ],
     languages: {
