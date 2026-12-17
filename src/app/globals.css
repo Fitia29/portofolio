@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --color-night: #080b16;
+  --color-stage: #101426;
+  --color-raised: #171c32;
+  --color-line: #4b5578;
+  --color-violet: #8b5cf6;
+  --color-violet-light: #a78bfa;
+  --color-electric: #38bdf8;
+  --color-paper: #f8fafc;
+  --color-mist: #cbd5e1;
+  --color-fog: #94a3b8;
+
+  --font-sans: "Inter Variable", sans-serif;
+  --font-display: "Space Grotesk Variable", sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+
+  --breakpoint-desk: 901px;
+  /* Largeur à partir de laquelle le menu complet tient sur une ligne. */
+  --breakpoint-nav: 1180px;
+}
+
+/* Règle des 100vh : sur ordinateur, chaque section tient dans un écran.
+   --u remplace 1vw et diminue aussi quand la fenêtre est basse. */
+:root {
+  --u: 1vw;
+}
+@media (min-width: 901px) and (min-height: 600px) {
+  :root {
+    --u: min(1vw, 1.75svh);
+  }
+}
+@custom-variant fit (@media (min-width: 901px) and (min-height: 600px));
+
+@layer base {
+  html {
+    background: var(--color-night);
+    color-scheme: dark;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-paper);
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-electric);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-violet);
+    color: var(--color-night);
+  }
+  section[id] {
+    scroll-margin-top: 0;
+  }
+}
+
+@utility gutter {
+  padding-inline: 5vw;
+}
+
+@utility copy {
+  font-size: 17px;
+  line-height: 1.65;
+  @variant fit {
+    font-size: clamp(14px, calc(var(--u) * 1.16), 26px);
+    line-height: 1.55;
+  }
+}
+
+@utility text-link {
+  color: var(--color-violet-light);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  transition: color 0.2s;
+  &:hover {
+    color: var(--color-paper);
+  }
+}
+
+@utility underline-grow {
+  background: linear-gradient(var(--color-violet-light), var(--color-violet-light)) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.35s;
+  &:hover {
+    background-size: 100% 2px;
+  }
+}
+
+/* L'accueil reste masqué jusqu'au départ de l'animation, pour éviter un clignotement.
+   Si le script échoue, il apparaît de lui-même après 3 secondes. */
+@media (min-width: 901px) {
+  .anim #accueil:not([data-ready]) [data-intro] {
+    visibility: hidden;
+    animation: intro-fallback 0s 3s forwards;
+  }
+}
+@media (max-width: 900px) {
+  .anim #accueil :is([data-line], [data-name]) {
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(60%);
+  }
+}
+@keyframes intro-fallback {
+  to {
+    visibility: visible;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Variante active quand la section Projets défile à l'horizontale (mêmes conditions que MEDIA.horizontal). */
+@custom-variant horizontal {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 901px) and (min-height: 600px) {
+    .anim & {
+      @slot;
+    }
+  }
+}
